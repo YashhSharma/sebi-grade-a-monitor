@@ -18,10 +18,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements_free.txt
-      - name: Send TEST push (temporary)
-        run: |
-          curl -s -d "SEBI monitor test - if you see this, alerts are working!" -H "Title: Test Alert from SEBI Monitor" -H "Priority: high" -H "Tags: bell" https://ntfy.sh/${{ secrets.NTFY_TOPIC }}
-          echo "Test push sent"
       - env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python sebi_monitor_free.py
