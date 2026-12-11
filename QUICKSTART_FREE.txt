@@ -1,0 +1,111 @@
+SEBI GRADE A 2026-2027 MONITOR - 100% FREE SETUP
+=================================================
+
+📱 YOUR PHONE: +91 93116 60083
+⏰ CHECK FREQUENCY: Every 3 hours (via GitHub Actions)
+🔔 NOTIFICATION: FREE push via ntfy.sh (no Twilio, no cost)
+💰 TOTAL COST: $0.00 FOREVER
+
+----------------------------------------
+STEP 1: Get ntfy.sh Topic (30 seconds)
+----------------------------------------
+1. Go to https://ntfy.sh/ on your PHONE browser
+2. Enter a unique topic name, e.g.:  sebi-grade-a-yash-9311660083
+   (Make it unique - use your name + phone last digits)
+3. Tap "Subscribe" → "Install App" or "Add to Home Screen"
+4. Allow notifications when prompted
+5. COPY your topic name (you'll need it in Step 3)
+
+✅ That's it! ntfy.sh is completely free, no account needed.
+
+----------------------------------------
+STEP 2: Fork This Repository (1 minute)
+----------------------------------------
+1. Push this folder to YOUR GitHub account as a new repo
+   (Or fork if this was shared as a repo)
+2. Make sure the repo is PUBLIC (required for free GitHub Actions)
+
+----------------------------------------
+STEP 3: Add GitHub Secret (1 minute)
+----------------------------------------
+1. Go to your repo on GitHub
+2. Settings → Secrets and variables → Actions → New repository secret
+3. Name: NTFY_TOPIC
+4. Value: your-topic-name-from-step-1 (e.g., sebi-grade-a-yash-9311660083)
+5. Save
+
+----------------------------------------
+STEP 4: Test It (30 seconds)
+----------------------------------------
+1. Go to Actions tab in your GitHub repo
+2. Click "SEBI Grade A Monitor (FREE)" workflow
+3. Click "Run workflow" → "Run workflow" button
+4. Wait ~30 seconds, check your phone for push notification!
+
+----------------------------------------
+DONE! 🎉
+----------------------------------------
+✅ Runs automatically every 3 hours on GitHub's servers
+✅ Sends FREE push notifications to your phone
+✅ No credit card, no Twilio, no monthly fees
+✅ State saved in repo (survives across runs)
+✅ You can check Actions tab anytime for logs
+
+----------------------------------------
+HOW IT WORKS
+----------------------------------------
+• GitHub Actions runs the Python script every 3 hours (free tier: 2000 min/month)
+• Script checks SEBI's official opportunities page
+• When Grade A 2026-2027 notification detected → push to ntfy.sh
+• ntfy.sh delivers instant push notification to your phone
+• Duplicate detection prevents spam
+
+----------------------------------------
+FILES (FREE VERSION)
+----------------------------------------
+sebi_monitor_free.py          Main script (no Twilio)
+requirements_free.txt         Minimal deps (no twilio)
+.github/workflows/
+  sebi-monitor-free.yml       GitHub Actions workflow
+QUICKSTART_FREE.txt           This file
+
+----------------------------------------
+ALTERNATIVE: Run Locally (Also Free)
+----------------------------------------
+If you prefer not to use GitHub:
+
+1. Install ntfy app on phone (from Step 1)
+2. Set NTFY_TOPIC env variable:
+   set NTFY_TOPIC=your-topic-name
+3. Run manually anytime:
+   python sebi_monitor_free.py
+
+Or schedule with Windows Task Scheduler / cron (see SETUP.md)
+
+----------------------------------------
+IMPORTANT NOTES
+----------------------------------------
+• Notification NOT released yet (as of Dec 2026)
+• Historical pattern: June-October
+• ntfy.sh keeps 1000 messages free, no account needed
+• GitHub Actions free: 2000 min/month (this uses ~8 min/month)
+• Make repo PUBLIC for free Actions (private repos need paid plan)
+
+----------------------------------------
+TROUBLESHOOTING
+----------------------------------------
+No push notification?
+- Check Actions tab for errors
+- Verify NTFY_TOPIC secret matches exactly
+- Open ntfy.sh/your-topic in browser to test
+
+Want different schedule?
+- Edit cron in .github/workflows/sebi-monitor-free.yml
+- e.g., '0 6,18 * * *' = twice daily at 6 AM/6 PM UTC
+
+----------------------------------------
+NEED HELP?
+----------------------------------------
+Check: Actions tab logs
+Test: ntfy.sh/your-topic in browser
+Docs: ntfy.sh/docs

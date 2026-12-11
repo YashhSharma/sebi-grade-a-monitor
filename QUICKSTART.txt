@@ -1,0 +1,88 @@
+SEBI GRADE A 2026-2027 MONITOR - QUICK START
+==============================================
+
+📱 YOUR PHONE: +91 93116 60083
+⏰ CHECK FREQUENCY: Every 3 hours
+🔔 NOTIFICATION: SMS via Twilio
+
+----------------------------------------
+STEP 1: Get Twilio Credentials (2 mins)
+----------------------------------------
+1. Go to https://console.twilio.com/ and sign up/login
+2. Get Account SID & Auth Token from Dashboard
+3. Buy a phone number (~$1/month) - this is your sender number
+4. Verify +919311660083 in Twilio (required for trial accounts)
+
+----------------------------------------
+STEP 2: Configure (1 min)
+----------------------------------------
+1. Copy .env.example to .env
+2. Edit .env with your Twilio credentials:
+   TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxx
+   TWILIO_AUTH_TOKEN=your_token_here
+   TWILIO_FROM_NUMBER=+1xxxxxxxxxx
+
+----------------------------------------
+STEP 3: Test Run (30 secs)
+----------------------------------------
+python test_monitor.py
+
+You should see it fetch SEBI pages and show any matching links.
+NO SMS will be sent during test.
+
+----------------------------------------
+STEP 4: Install Auto-Run (Choose ONE)
+----------------------------------------
+
+OPTION A: Windows Task Scheduler (RECOMMENDED)
+1. Right-click install_windows_task.bat → "Run as Administrator"
+2. Done! Runs every 3 hours automatically.
+
+OPTION B: GitHub Actions (Free Cloud)
+1. Push this folder to a GitHub repo
+2. Add secrets: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER, TO_PHONE_NUMBER
+3. Runs automatically every 3 hours on GitHub's servers
+
+OPTION C: Manual Cron (Linux/Mac/WSL)
+crontab -e
+Add: 0 */3 * * * /usr/bin/python3 /path/to/sebi_monitor.py
+
+----------------------------------------
+WHAT HAPPENS NEXT
+----------------------------------------
+✅ Monitor checks SEBI website every 3 hours
+✅ When Grade A 2026-2027 notification appears → SMS sent instantly
+✅ No duplicate alerts (tracks seen URLs)
+✅ Runs until you stop it
+
+----------------------------------------
+IMPORTANT NOTES
+----------------------------------------
+• Notification NOT released yet (as of Dec 2026)
+• Historical pattern: June-October (2024: June, 2025: Oct)
+• Cost: ~$1-2/month (Twilio number + SMS)
+• False positives possible - verify before acting
+
+----------------------------------------
+FILES CREATED
+----------------------------------------
+sebi_monitor.py          Main script
+requirements.txt         Python deps
+.env.example             Config template
+.env                     YOUR config (create from above)
+run_sebi_monitor.bat     Windows runner
+install_windows_task.bat One-click task installer
+SEBI_Monitor_Task.xml    Task definition
+test_monitor.py          Dry-run test
+verify_setup.py          Check installation
+.github/workflows/       GitHub Actions auto-run
+README.md                Full docs
+SETUP.md                 Detailed setup
+QUICKSTART.txt           This file
+
+----------------------------------------
+NEED HELP?
+----------------------------------------
+Run: python verify_setup.py
+Read: SETUP.md
+Check: README.md
