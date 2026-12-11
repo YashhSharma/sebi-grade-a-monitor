@@ -5,6 +5,9 @@ on:
     - cron: '0 */3 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -18,3 +21,12 @@ jobs:
       - env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python sebi_monitor_free.py
+      - name: Commit state file if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet sebi_monitor_state.json; then
+            git add sebi_monitor_state.json
+            git commit -m "Update SEBI monitor state [skip ci]"
+            git push
+          fi
