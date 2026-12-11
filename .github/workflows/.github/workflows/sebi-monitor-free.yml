@@ -9,30 +9,12 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install -r requirements_free.txt
-
-      - name: Run SEBI Monitor
-        env:
+      - run: pip install -r requirements_free.txt
+      - env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python sebi_monitor_free.py
-
-      - name: Commit state file if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet sebi_monitor_state.json; then
-            git add sebi_monitor_state.json
-            git commit -m "Update SEBI monitor state [skip ci]"
-            git push
-          fi
