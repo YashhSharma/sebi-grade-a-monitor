@@ -2,31 +2,51 @@ name: SEBI Grade A Monitor (FREE)
 
 on:
   schedule:
+    # GitHub minimum cron is 5 minutes. The job then checks every ~1 minute
+    # inside the run (5 checks), giving near 1-minute checking.
     - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: sebi-grade-a-monitor
+  cancel-in-progress: false
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - run: pip install -r requirements_free.txt
-      - env:
+
+      - name: Check every 1 minute (5 checks per run)
+        env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python sebi_monitor_free.py
+        run: |
+          for i in 1 2 3 4 5; do
+            echo "=== Check $i of 5 at $(date -u '+%Y-%m-%d %H:%M:%S UTC') ==="
+            python sebi_monitor_free.py || true
+            if [ "$i" != "5" ]; then
+              echo "Waiting 45 seconds for next check..."
+              sleep 45
+            fi
+          done
+
       - name: Commit state file if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet sebi_monitor_state.json; then
-            git add sebi_monitor_state.json
+          git add sebi_monitor_state.json
+          if ! git diff --cached --quiet; then
             git commit -m "Update SEBI monitor state [skip ci]"
             git push
           fi
